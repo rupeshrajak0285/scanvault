@@ -1,0 +1,1 @@
+enum ScannerType { card, passbook }
