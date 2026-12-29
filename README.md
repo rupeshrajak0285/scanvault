@@ -1,6 +1,6 @@
 # ScanVault
 
-ScanVault is a Flutter OCR assignment app for scanning credit/debit cards and bank passbooks. It uses device image input, Google ML Kit OCR, manual parsing logic, BLoC state management, and an MVVM-style presentation layer.
+ScanVault is a Flutter OCR app for scanning credit/debit cards and bank passbooks. It uses device image input, Google ML Kit OCR, manual parsing logic, BLoC state management, and an MVVM-style presentation layer.
 
 ## Features
 
@@ -68,13 +68,13 @@ Tests included:
 - Card parsing supports spaced, hyphenated, and compact OCR formats.
 - OCR misreads like `O` vs `0` and `I` vs `1` are normalized where useful.
 
-## What Was Skipped
+## Not Included
 
-- Backend/API integration, because the assignment explicitly disallows backend services.
-- Parsing libraries, because all parsing logic must be implemented manually.
-- Advanced image preprocessing, because the assignment time limit is 3 to 4 hours.
-- iOS permission tuning, because Android is mandatory and iOS is optional.
+- Backend or API integration: everything runs on the device.
+- Parsing libraries: all parsing logic is written by hand.
+- Advanced image preprocessing.
+- iOS permission tuning: Android is the main target.
 
-## Interview Notes
+## Design Notes
 
 The parser layer is intentionally independent from OCR and UI, so it can be unit tested and improved without touching camera or BLoC code. In production, accuracy could be improved with image preprocessing, repeated-frame scanning, confidence scoring, parser ranking, and bank/card-specific templates.
